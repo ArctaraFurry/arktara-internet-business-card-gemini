@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AKTARA | 디지털 명함</title>
+    <style>
+    :root {
+      --bg-dark: #070d19;
+      --card-bg: #0e192d;
+      --card-elevated: #14233f;
+      --gold: #d4af5a;
+      --gold-light: #f0d78c;
+      --text-main: #f4f6fa;
+      --text-muted: #9aa7be;
+      --border-gold: rgba(212, 175, 90, 0.28);
+      --danger: #e06c75;
+      --success: #5cc89a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #132444 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 14px 48px;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, #111f38 0%, var(--card-bg) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px 0;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .edit-btn {
+      background: rgba(212, 175, 90, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .edit-btn:hover { background: rgba(212, 175, 90, 0.24); }
+
+    .hero {
+      text-align: center;
+      padding: 22px 24px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .logo-mark {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #1a2f54, #091120);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(212, 175, 90, 0.16);
+    }
+
+    .name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .role { margin-top: 5px; font-size: 13.5px; color: var(--gold-light); font-weight: 500; }
+    .company { margin-top: 3px; font-size: 12.5px; color: var(--text-muted); }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .action-link {
+      text-decoration: none;
+      background: var(--card-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 11px 6px;
+      text-align: center;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .action-link:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .section { padding: 16px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .contact-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .contact-item:hover { border-color: var(--border-gold); }
+    .contact-label { font-size: 11px; color: var(--text-muted); }
+    .contact-value { font-size: 13.5px; font-weight: 600; margin-top: 2px; word-break: break-all; }
+
+    .mini-call {
+      text-decoration: none;
+      font-size: 11.5px;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      padding: 5px 9px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+
+    .sns-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .sns-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--card-elevated);
+      border: 1px solid rgba(212, 175, 90, 0.22);
+      border-radius: 14px;
+      padding: 11px 4px;
+      color: var(--text-main);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .sns-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .footer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 18px;
+    }
+
+    .btn-primary, .btn-secondary {
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b1322;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 15, 0.78);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0f1b31;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .modal h3 { font-size: 17px; margin-bottom: 14px; color: var(--gold-light); }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%;
+      background: #08101f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text-main);
+      font-size: 13px;
+    }
+
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .modal-actions button { flex: 1; }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      margin: 10px auto 14px;
+      width: fit-content;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #142646;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+  </head>
+  <body>
+    <main class="card-shell">
+      <div class="topbar">
+        <span class="brand-badge">AKTARA CARD</span>
+        <button class="edit-btn" id="openEditBtn" type="button">정보 수정</button>
+      </div>
+
+      <header class="hero">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <path d="M24 6L40 40H32.6L24 21.2L15.4 40H8L24 6Z" fill="#E6C572" />
+            <circle cx="24" cy="34" r="3.5" fill="#F4E2AC" />
+          </svg>
+        </div>
+        <h1 class="name" id="viewName">홍길동</h1>
+        <p class="role" id="viewRole">Director / Brand Lead</p>
+        <p class="company" id="viewCompany">아크타라 (AKTARA)</p>
+      </header>
+
+      <nav class="quick-actions" aria-label="빠른 실행">
+        <a class="action-link" id="quickCall" href="tel:01000000000">전화</a>
+        <a class="action-link" id="quickSms" href="sms:01000000000">문자</a>
+        <a class="action-link" id="quickEmail"
+          href="mailto:contact@aktara.kr">이메일</a>
+        <a class="action-link" id="quickWeb" href="https://aktara.kr"
+          target="_blank" rel="noopener">웹사이트</a>
+      </nav>
+
+      <section class="section">
+        <div class="section-title">Contact</div>
+        <div class="contact-list">
+          <div class="contact-item" data-copy="phone">
+            <div>
+              <div class="contact-label">휴대폰</div>
+              <div class="contact-value" id="viewPhone">010-0000-0000</div>
+            </div>
+            <a class="mini-call" id="callPhone" href="tel:01000000000"
+              onclick="event.stopPropagation()">연결</a>
+          </div>
+
+          <div class="contact-item" id="virtualPhoneRow"
+            data-copy="virtualPhone">
+            <div>
+              <div class="contact-label">가상 전화번호 (0507 안심번호)</div>
+              <div class="contact-value"
+                id="viewVirtualPhone">0507-0000-0000</div>
+            </div>
+            <a class="mini-call" id="callVirtualPhone" href="tel:050700000000"
+              onclick="event.stopPropagation()">연결</a>
+          </div>
+
+          <div class="contact-item" data-copy="email">
+            <div>
+              <div class="contact-label">이메일</div>
+              <div class="contact-value" id="viewEmail">contact@aktara.kr</div>
+            </div>
+          </div>
+
+          <div class="contact-item" data-copy="address">
+            <div>
+              <div class="contact-label">주소</div>
+              <div class="contact-value" id="viewAddress">서울특별시 강남구 테헤란로</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="snsSection">
+        <div class="section-title">SNS &amp; Channel</div>
+        <div class="sns-grid" id="snsGrid"></div>
+      </section>
+
+      <div class="footer-actions">
+        <button class="btn-primary" id="saveVcardBtn" type="button">연락처 저장
+          (.vcf)</button>
+        <button class="btn-secondary" id="openQrBtn" type="button">QR
+          코드</button>
+      </div>
+    </main>
+
+    <!-- 정보 수정 모달 -->
+    <div class="modal-backdrop" id="editModal" aria-hidden="true">
+      <div class="modal">
+        <h3>명함 정보 수정</h3>
+        <form id="editForm">
+          <div class="field"><label>이름</label><input name="name"
+              required /></div>
+          <div class="field"><label>직책</label><input name="role" /></div>
+          <div class="field"><label>회사명</label><input name="company" /></div>
+          <div class="field"><label>휴대폰</label><input name="phone" /></div>
+          <div class="field"><label>가상 전화번호 (비우면 숨김)</label><input
+              name="virtualPhone" placeholder="0507-1234-5678" /></div>
+          <div class="field"><label>이메일</label><input name="email"
+              type="email" /></div>
+          <div class="field"><label>웹사이트</label><input name="website" /></div>
+          <div class="field"><label>주소</label><input name="address" /></div>
+          <div class="field"><label>Instagram URL</label><input name="instagram"
+              placeholder="https://instagram.com/..." /></div>
+          <div class="field"><label>카카오톡 채널 URL</label><input name="kakao"
+              placeholder="https://pf.kakao.com/..." /></div>
+          <div class="field"><label>YouTube URL</label><input name="youtube"
+              placeholder="https://youtube.com/..." /></div>
+          <div class="field"><label>네이버 블로그 URL</label><input name="blog"
+              placeholder="https://blog.naver.com/..." /></div>
+          <div class="field"><label>LinkedIn URL</label><input name="linkedin"
+              placeholder="https://linkedin.com/in/..." /></div>
+          <div class="modal-actions">
+            <button class="btn-secondary" type="button"
+              id="closeEditBtn">취소</button>
+            <button class="btn-primary" type="submit">저장</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- QR 모달 -->
+    <div class="modal-backdrop" id="qrModal" aria-hidden="true">
+      <div class="modal" style="text-align:center;">
+        <h3>명함 QR 코드</h3>
+        <div class="qr-box"><canvas id="qrCanvas" width="180"
+            height="180"></canvas></div>
+        <p
+          style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">카메라로
+          스캔해 연락처 정보를 확인하세요.</p>
+        <button class="btn-secondary" type="button" id="closeQrBtn"
+          style="width:100%;">닫기</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">복사되었습니다</div>
+
+    <script>
+    const STORAGE_KEY = "aktara_card_v1";
+    const DEFAULT_DATA = {
+      name: "홍길동",
+      role: "Director / Brand Lead",
+      company: "아크타라 (AKTARA)",
+      phone: "010-0000-0000",
+      virtualPhone: "0507-0000-0000",
+      email: "contact@aktara.kr",
+      website: "https://aktara.kr",
+      address: "서울특별시 강남구 테헤란로",
+      instagram: "https://instagram.com/",
+      kakao: "https://pf.kakao.com/",
+      youtube: "",
+      blog: "",
+      linkedin: ""
+    };
+
+    const SNS_META = [
+      { key: "instagram", label: "Insta" },
+      { key: "kakao", label: "Kakao" },
+      { key: "youtube", label: "YouTube" },
+      { key: "blog", label: "Blog" },
+      { key: "linkedin", label: "LinkedIn" }
+    ];
+
+    function loadData() {
+      try {
+        return { ...DEFAULT_DATA, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+      } catch {
+        return { ...DEFAULT_DATA };
+      }
+    }
+
+    let state = loadData();
+    const onlyDigits = (v) => (v || "").replace(/[^0-9+]/g, "");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function render() {
+      document.getElementById("viewName").textContent = state.name;
+      document.getElementById("viewRole").textContent = state.role;
+      document.getElementById("viewCompany").textContent = state.company;
+      document.getElementById("viewPhone").textContent = state.phone;
+      document.getElementById("viewVirtualPhone").textContent = state.virtualPhone;
+      document.getElementById("viewEmail").textContent = state.email;
+      document.getElementById("viewAddress").textContent = state.address;
+
+      const phoneDigits = onlyDigits(state.phone);
+      const virtualDigits = onlyDigits(state.virtualPhone);
+
+      document.getElementById("quickCall").href = `tel:${phoneDigits}`;
+      document.getElementById("quickSms").href = `sms:${phoneDigits}`;
+      document.getElementById("quickEmail").href = `mailto:${state.email}`;
+      document.getElementById("quickWeb").href = state.website || "#";
+      document.getElementById("callPhone").href = `tel:${phoneDigits}`;
+
+      const vRow = document.getElementById("virtualPhoneRow");
+      if (state.virtualPhone.trim()) {
+        vRow.style.display = "flex";
+        document.getElementById("callVirtualPhone").href = `tel:${virtualDigits}`;
+      } else {
+        vRow.style.display = "none";
+      }
+
+      const snsGrid = document.getElementById("snsGrid");
+      const activeSns = SNS_META.filter((item) => (state[item.key] || "").trim());
+      document.getElementById("snsSection").style.display = activeSns.length ? "block" : "none";
+      snsGrid.innerHTML = activeSns
+        .map((item) => `<a class="sns-btn" href="${state[item.key].trim()}" target="_blank" rel="noopener">${item.label}</a>`)
+        .join("");
+    }
+
+    document.querySelectorAll(".contact-item[data-copy]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        const val = state[el.dataset.copy] || "";
+        if (!val) return;
+        try { await navigator.clipboard.writeText(val); } catch {}
+        showToast(`${val} 복사됨`);
+      });
+    });
+
+    document.getElementById("saveVcardBtn").addEventListener("click", () => {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${state.name};;;;`,
+        `FN:${state.name}`,
+        `ORG:${state.company}`,
+        `TITLE:${state.role}`,
+        state.phone ? `TEL;TYPE=CELL:${onlyDigits(state.phone)}` : "",
+        state.virtualPhone ? `TEL;TYPE=VOICE,PREF:${onlyDigits(state.virtualPhone)}` : "",
+        state.email ? `EMAIL:${state.email}` : "",
+        state.website ? `URL:${state.website}` : "",
+        state.address ? `ADR;TYPE=WORK:;;${state.address};;;;` : "",
+        "END:VCARD"
+      ].filter(Boolean);
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.name || "aktara"}.vcf`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("vCard 저장 완료");
+    });
+
+    function drawPlaceholderQr() {
+      const canvas = document.getElementById("qrCanvas");
+      const ctx = canvas.getContext("2d");
+      const text = `${state.name}|${state.phone}|${state.virtualPhone}|${state.website}`;
+      const size = 21;
+      const cell = Math.floor(canvas.width / size);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#070d19";
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const isFinder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+          const bit = isFinder
+            ? (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))
+            : (((hash >>> ((r * size + c) % 24)) ^ (r * 13 + c * 7)) & 1) === 1;
+          if (bit) ctx.fillRect(c * cell, r * cell, cell, cell);
+        }
+      }
+    }
+
+    const editModal = document.getElementById("editModal");
+    const editForm = document.getElementById("editForm");
+
+    document.getElementById("openEditBtn").addEventListener("click", () => {
+      Object.keys(DEFAULT_DATA).forEach((k) => {
+        if (editForm.elements[k]) editForm.elements[k].value = state[k] || "";
+      });
+      editModal.classList.add("open");
+    });
+
+    document.getElementById("closeEditBtn").addEventListener("click", () => editModal.classList.remove("open"));
+    editForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(editForm);
+      state = { ...state };
+      Object.keys(DEFAULT_DATA).forEach((k) => {
+        if (fd.has(k)) state[k] = (fd.get(k) || "").toString().trim();
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+      editModal.classList.remove("open");
+      showToast("정보가 저장되었습니다");
+    });
+
+    const qrModal = document.getElementById("qrModal");
+    document.getElementById("openQrBtn").addEventListener("click", () => {
+      drawPlaceholderQr();
+      qrModal.classList.add("open");
+    });
+    document.getElementById("closeQrBtn").addEventListener("click", () => qrModal.classList.remove("open"));
+
+    render();
+  </script>
+  </body>
+</html>
